@@ -5,26 +5,38 @@ document.addEventListener('DOMContentLoaded', () => {
 	const wiktionaryContent = document.getElementById('wiktionary-content');
 	const langeekContent = document.getElementById('langeek-content');
 	const selectionAction = document.getElementById('selection-action');
+	const forvoLink = document.getElementById('forvo-link');
+	const imagesLink = document.getElementById('images-link');
 
 	const services = [
 		{
 			id: 'wiktionary',
 			name: 'Wiktionary',
-			url: `https://el.wiktionary.org/wiki/`,
+			url: 'https://el.wiktionary.org/wiki/',
+			appendWord: true,
+		},
+		{
+			id: 'images',
+			name: 'Google Images',
+			url: 'https://www.google.com/search?tbm=isch&q=',
+			appendWord: true,
 		},
 		{
 			id: 'langeek',
 			name: 'Langeek Dictionary',
 			url: 'https://dictionary.langeek.co/',
+			appendWord: true,
 		},
 		{
 			id: 'forvo',
 			name: 'Forvo',
 			url: 'https://forvo.com/',
+			appendWord: false,
 		},
 	];
 
 	const langeekURL = services.find((s) => s.id === 'langeek').url;
+	const imagesURL = services.find((s) => s.id === 'images').url;
 	const forvoURL = services.find((s) => s.id === 'forvo').url;
 
 	function createServiceLinks(word) {
@@ -33,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		serviceLinksDiv.innerHTML = services
 			.map(
 				(service) =>
-					`<a href="${service.url}${service.id === 'forvo' ? '' : encodedWord}" target="_blank" rel="noreferrer">${service.name}</a>`,
+					`<a href="${service.url}${service.appendWord ? encodedWord : ''}" target="_blank" rel="noreferrer">${service.name}</a>`,
 			)
 			.join('');
 	}
@@ -97,9 +109,14 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 	}
 
-	function openForvoLink(text) {
+	function getForvoLink(text) {
 		const encodedWord = encodeURIComponent(text);
-		window.open(`${forvoURL}/word/${encodedWord}/#el`, '_blank');
+		return `${forvoURL}/word/${encodedWord}/#el`;
+	}
+
+	function getImagesLink(text) {
+		const encodedWord = encodeURIComponent(text);
+		return `${imagesURL}${encodedWord}`;
 	}
 
 	async function handleSearch() {
@@ -115,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		await Promise.all([loadWiktionaryResults(word), loadLangeekResults(word)]);
 	}
 
-	// Display pop-up button with Forvo link upon text selection in the Wiktionary content
+	// Display pop-up button with links upon text selection in the Wiktionary content
 	wiktionaryContent.addEventListener('mouseup', () => {
 		setTimeout(() => {
 			const selection = window.getSelection();
@@ -130,20 +147,25 @@ document.addEventListener('DOMContentLoaded', () => {
 			) {
 				const range = selection.getRangeAt(0);
 				const rect = range.getBoundingClientRect();
+
+				// Update links
+				forvoLink.href = getForvoLink(lookupWord);
+				imagesLink.href = getImagesLink(lookupWord);
+
+				// Position and show the selection actions
 				selectionAction.style.top = `${rect.bottom + 10}px`;
 				selectionAction.style.left = `${rect.left}px`;
-				selectionAction.style.display = 'block';
-				selectionAction.onclick = () => openForvoLink(lookupWord);
+				selectionAction.classList.add('visible');
 			} else {
-				selectionAction.style.display = 'none';
+				selectionAction.classList.remove('visible');
 			}
-		}, 0);
+		}, 100);
 	});
 
-	// Hide button when clicking outside
-	document.addEventListener('mousedown', (e) => {
-		if (selectionAction && e.target !== selectionAction) {
-			selectionAction.style.display = 'none';
+	// Hide selection actions when clicking outside
+	document.addEventListener('click', (e) => {
+		if (!selectionAction.contains(e.target) && e.target !== selectionAction) {
+			selectionAction.classList.remove('visible');
 		}
 	});
 

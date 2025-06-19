@@ -280,25 +280,47 @@ footer {
 .selection-actions {
 	display: none;
 	position: fixed;
-	z-index: 1;
+	z-index: 1000;
+	gap: 8px;
+	align-items: center;
 	padding: 8px 16px;
+
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+
+	background: var(--card-bg);
+	box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.selection-actions.visible {
+	display: flex;
+}
+
+.selection-actions .action-link {
+	padding: 4px 8px;
 
 	transition: background-color 0.2s;
 
-	border: none;
-	border-radius: 4px;
+	border-radius: 3px;
 
-	background: var(--button-bg);
-	box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
-
-	color: white;
-	font-size: 14px;
-
-	cursor: pointer;
+	color: var(--link-color);
+	font-size: 0.9em;
+	text-decoration: none;
+	white-space: nowrap;
 }
 
-.selection-actions:hover {
-	background: var(--button-hover);
+.selection-actions .action-link:hover {
+	background-color: rgb(255 255 255 / 10%);
+
+	text-decoration: underline;
+}
+
+.selection-actions .separator {
+	padding: 0 2px;
+
+	opacity: 0.6;
+
+	color: var(--secondary-text);
 }
 
 .hint {
