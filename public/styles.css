@@ -1,13 +1,134 @@
+:root {
+	/* Light theme (default) */
+	--bg-color: #f5f5f5;
+	--text-color: #333;
+	--container-bg: #fff;
+	--border-color: #ddd;
+	--heading-color: #2c3e50;
+	--button-bg: #3498db;
+	--button-hover: #2980b9;
+	--secondary-text: #666;
+	--shadow-color: rgb(0 0 0 / 10%);
+	--card-bg: #fff;
+	--code-bg: #f7f7f7;
+	--link-color: #3498db;
+	--table-border: #ddd;
+	--table-header-bg: #f0f0f0;
+}
+
 * {
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
 }
 
-body {
-	background-color: #f5f5f5;
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg-color: #1a1a1a;
+		--text-color: #e0e0e0;
+		--container-bg: #2d2d2d;
+		--border-color: #444;
+		--heading-color: #fff;
+		--button-bg: #4a9ce5;
+		--button-hover: #5fa8e8;
+		--secondary-text: #b3b3b3;
+		--shadow-color: rgb(0 0 0 / 30%);
+		--card-bg: #2a2a2a;
+		--code-bg: #1e1e1e;
+		--link-color: #5fa8e8;
+		--table-border: #444;
+		--table-header-bg: #333;
+	}
 
-	color: #333;
+	/* Additional dark mode specific styles */
+	.langeek-item {
+		border-color: var(--table-border);
+
+		background: var(--card-bg);
+	}
+
+	/* Enhanced Wiktionary content styles */
+	.wiktionary-content {
+		color: var(--text-color);
+	}
+
+	a {
+		color: var(--link-color);
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	.wiktionary-content h3,
+	.wiktionary-content h4 {
+		padding-bottom: 0.5em;
+
+		border-bottom: 1px solid var(--table-border);
+
+		color: var(--text-color);
+	}
+
+	.wiktionary-content code,
+	.wiktionary-content pre {
+		border: 1px solid var(--table-border);
+		border-radius: 3px;
+
+		background-color: var(--code-bg);
+
+		color: var(--text-color);
+	}
+
+	.wiktionary-content pre {
+		padding: 1em;
+		overflow-x: auto;
+	}
+
+	.wiktionary-content blockquote {
+		margin: 1em 0;
+		padding-left: 1em;
+
+		border-left: 3px solid var(--table-border);
+
+		color: var(--text-color);
+		font-style: italic;
+	}
+
+	.wiktionary-content table {
+		width: 100%;
+		margin: 1em 0;
+		border-collapse: collapse;
+	}
+
+	.wiktionary-content th,
+	.wiktionary-content td {
+		padding: 0.5em;
+
+		border: 1px solid var(--table-border);
+	}
+
+	.wiktionary-content th {
+		background-color: var(--table-header-bg);
+	}
+
+	.wiktionary-content tr:nth-child(even) {
+		background-color: rgb(255 255 255 / 5%);
+	}
+
+	.wiktionary-content .mw-editsection {
+		display: none; /* Hide edit section links */
+	}
+}
+
+body {
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease;
+
+	background-color: var(--bg-color);
+
+	color: var(--text-color);
 	font-family:
 		-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
 		Cantarell, sans-serif;
@@ -29,8 +150,15 @@ header {
 h1 {
 	margin-bottom: 1rem;
 
-	color: #2c3e50;
+	color: var(--heading-color);
 	font-size: 2.5rem;
+}
+
+h2 {
+	margin-bottom: 1rem;
+
+	color: var(--heading-color);
+	font-size: 1.5rem;
 }
 
 .search-container {
@@ -46,14 +174,14 @@ input[type='text'] {
 
 	transition: border-color 0.3s ease;
 
-	border: 2px solid #ddd;
+	border: 2px solid var(--border-color);
 	border-radius: 4px;
 
 	font-size: 1rem;
 }
 
 input[type='text']:focus {
-	border-color: #3498db;
+	border-color: var(--button-bg);
 	outline: none;
 }
 
@@ -65,7 +193,7 @@ button {
 	border: none;
 	border-radius: 4px;
 
-	background-color: #3498db;
+	background-color: var(--button-bg);
 
 	color: white;
 	font-size: 1rem;
@@ -74,7 +202,7 @@ button {
 }
 
 button:hover {
-	background-color: #2980b9;
+	background-color: var(--button-hover);
 }
 
 .results-container {
@@ -82,19 +210,12 @@ button:hover {
 
 	border-radius: 8px;
 
-	background: white;
-	box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+	background: var(--container-bg);
+	box-shadow: 0 2px 4px var(--shadow-color);
 }
 
 .results-container > * + * {
 	margin-top: 2rem;
-}
-
-h2 {
-	margin-bottom: 1rem;
-
-	color: #2c3e50;
-	font-size: 1.5rem;
 }
 
 #service-links {
@@ -108,15 +229,15 @@ h2 {
 
 	transition: all 0.3s ease;
 
-	border: 1px solid #3498db;
+	border: 1px solid var(--button-bg);
 	border-radius: 4px;
 
-	color: #3498db;
+	color: var(--button-bg);
 	text-decoration: none;
 }
 
 #service-links a:hover {
-	background-color: #3498db;
+	background-color: var(--button-bg);
 
 	color: white;
 }
@@ -124,7 +245,7 @@ h2 {
 footer {
 	margin-top: 2rem;
 
-	color: #666;
+	color: var(--secondary-text);
 	text-align: center;
 }
 
@@ -135,7 +256,7 @@ footer {
 .loading {
 	padding: 2rem;
 
-	color: #666;
+	color: var(--secondary-text);
 	text-align: center;
 }
 
@@ -145,7 +266,7 @@ footer {
 	margin-top: 1rem;
 	overflow: hidden;
 
-	border: 1px solid #dee2e6;
+	border: 1px solid var(--border-color);
 	border-radius: 4px;
 }
 
@@ -167,7 +288,7 @@ footer {
 	border: none;
 	border-radius: 4px;
 
-	background: #3498db;
+	background: var(--button-bg);
 	box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
 
 	color: white;
@@ -177,13 +298,13 @@ footer {
 }
 
 .selection-actions:hover {
-	background: #2980b9;
+	background: var(--button-hover);
 }
 
 .hint {
 	margin-bottom: 1rem;
 
-	color: #666;
+	color: var(--secondary-text);
 	font-style: italic;
 }
 
@@ -193,14 +314,14 @@ footer {
 
 	border-radius: 4px;
 
-	background: white;
-	box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+	background: var(--card-bg);
+	box-shadow: 0 1px 3px var(--shadow-color);
 }
 
 .loading-message {
 	padding: 2rem;
 
-	color: #666;
+	color: var(--secondary-text);
 	text-align: center;
 }
 
@@ -208,7 +329,7 @@ footer {
 .wiktionary-content h4 {
 	margin: 1rem 0;
 
-	color: #2c3e50;
+	color: var(--heading-color);
 }
 
 .wiktionary-content ul {
@@ -232,18 +353,18 @@ footer {
 
 	border-radius: 4px;
 
-	background: white;
-	box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+	background: var(--card-bg);
+	box-shadow: 0 1px 3px var(--shadow-color);
 }
 
 .langeek-item {
 	margin-bottom: 1rem;
 	padding: 1rem;
 
-	border: 1px solid #e1e4e8;
+	border: 1px solid var(--border-color);
 	border-radius: 4px;
 
-	background: #f8f9fa;
+	background: var(--card-bg);
 }
 
 .langeek-item:last-child {
@@ -253,7 +374,7 @@ footer {
 .langeek-item .english {
 	margin-bottom: 0.5rem;
 
-	color: #2c3e50;
+	color: var(--heading-color);
 	font-weight: bold;
 }
 
@@ -270,7 +391,7 @@ footer {
 
 	border-top: 1px solid #eee;
 
-	color: #666;
+	color: var(--secondary-text);
 	font-size: 0.9rem;
 	font-style: italic;
 }
