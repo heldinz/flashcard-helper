@@ -9,11 +9,10 @@ Designed for use with Anki and the Fluent Forever approach described in the blog
 
 ## Features
 
-Search for English words and get embedded results for:
+Search for English words and get:
 
-- Wiktionary (for translations)
-- Langeek Dictionary (for images)
-- Forvo (for pronunciation)
+- **Embedded results** from Wiktionary (for translations) and Langeek Dictionary (for images)
+- **Quick access** to Forvo (for pronunciation) and Google Images via text selection and quick links
 
 ## How to Use
 
@@ -46,6 +45,14 @@ You must select a word in order to find pronunciation audio files.
 - Click the button to open the word in Forvo in a new tab
 - Download a pronunciation audio file from Forvo (account required)
 - Add the audio file to your flashcard
+
+### Google Images
+
+You must select a word in order to search for images.
+
+- Select a word from the **Wiktionary Results** section to get a “Find images” button
+- Click the button to open a Google Images search for that word in a new tab
+- Find an appropriate image for your flashcard
 
 ### Quick Links
 
