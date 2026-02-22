@@ -17,8 +17,9 @@ In both modes, selecting text from the results gives quick access to pronunciati
 
 ### Setup
 
-1. Start the server: `npm start` (or `npm run dev` for dev mode with auto-reload)
-2. Open [http://localhost:3000](http://localhost:3000) in your browser
+1. Copy `.env.example` to `.env` and set your email address (required by the [Wikimedia API etiquette policy](https://www.mediawiki.org/wiki/API:Etiquette))
+2. Start the server: `npm start` (or `npm run dev` for dev mode with auto-reload)
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ### English → Greek mode
 

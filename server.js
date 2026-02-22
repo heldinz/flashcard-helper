@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,7 +27,7 @@ app.get('/api/wiktionary/:word', async (req, res) => {
 
 		// Set User-Agent header as required by Wikimedia
 		const headers = {
-			'User-Agent': 'Flashcard-Helper/1.0 (hello@alicerosemurphy.com)',
+			'User-Agent': `Flashcard-Helper/1.0 (${process.env.CONTACT_EMAIL})`,
 		};
 
 		if (inputLang === 'en') {
