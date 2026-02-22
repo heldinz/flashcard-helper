@@ -22,26 +22,101 @@ app.use(express.static(join(__dirname, 'public')));
 app.get('/api/wiktionary/:word', async (req, res) => {
 	try {
 		const word = req.params.word;
-		const url = `https://el.wiktionary.org/wiki/${encodeURIComponent(word)}`;
+		const inputLang = req.query.inputLang || 'en'; // Default to English input
 
-		const response = await axios.get(url);
-		const $ = cheerio.load(response.data);
+		// Set User-Agent header as required by Wikimedia
+		const headers = {
+			'User-Agent': 'Flashcard-Helper/1.0 (hello@alicerosemurphy.com)',
+		};
 
-		// Find the English section
-		const englishSection = $('#Αγγλικά_\\(en\\)').parent().nextUntil('h2');
+		if (inputLang === 'en') {
+			// English input: fetch from Greek Wiktionary for Greek translations
+			const url = `https://el.wiktionary.org/api/rest_v1/page/html/${encodeURIComponent(word)}`;
+			const response = await axios.get(url, { headers });
+			const $ = cheerio.load(response.data);
 
-		if (englishSection.length === 0) {
-			return res.status(404).json({ error: 'English section not found' });
+			// Find the English section - try multiple selectors
+			let englishSection = $('#Αγγλικά_\\(en\\)').parent().nextUntil('h2');
+
+			// Try alternate ID format without parentheses
+			if (englishSection.length === 0) {
+				englishSection = $('#Αγγλικά').parent().nextUntil('h2');
+			}
+
+			// Try finding by heading text content
+			if (englishSection.length === 0) {
+				englishSection = $('h2:contains("Αγγλικά")').nextUntil('h2');
+			}
+
+			// Try section with data attribute
+			if (englishSection.length === 0) {
+				const section = $('section[data-mw-section-id]').filter((_, elem) => {
+					return $(elem).find('h2:contains("Αγγλικά")').length > 0;
+				});
+				if (section.length > 0) {
+					englishSection = section.children().not('h2');
+				}
+			}
+
+			if (englishSection.length === 0) {
+				console.error('Could not find English section for word:', word);
+				return res.status(404).json({ error: 'English section not found' });
+			}
+
+			// Extract and clean the content
+			let content = '';
+			englishSection.each((_, elem) => {
+				content += $(elem).toString();
+			});
+
+			// Send the parsed content
+			res.json({ content, inputLang: 'en' });
+		} else {
+			// Greek input: fetch from English Wiktionary for English definitions
+			const url = `https://en.wiktionary.org/api/rest_v1/page/html/${encodeURIComponent(word)}`;
+			const response = await axios.get(url, { headers });
+			const $ = cheerio.load(response.data);
+
+			// Find the Greek section - try multiple selectors
+			let greekSection = $('h2:contains("Greek")').nextUntil('h2');
+
+			// If not found, try looking for the id
+			if (greekSection.length === 0) {
+				greekSection = $('#Greek').parent().nextUntil('h2');
+			}
+
+			// If still not found, try section with lang attribute
+			if (greekSection.length === 0) {
+				greekSection = $('section[data-mw-section-id]')
+					.filter((_, elem) => {
+						return $(elem).find('h2:contains("Greek")').length > 0;
+					})
+					.find('ol');
+			}
+
+			if (greekSection.length === 0) {
+				console.error('Could not find Greek section for word:', word);
+				return res
+					.status(404)
+					.json({ error: 'Greek section not found in English Wiktionary' });
+			}
+
+			// Extract English definitions from ordered lists
+			const definitions = [];
+			greekSection.find('ol li').each((_, elem) => {
+				const defText = $(elem).text().trim();
+				if (defText) {
+					definitions.push(defText);
+				}
+			});
+
+			if (definitions.length === 0) {
+				return res.status(404).json({ error: 'No definitions found' });
+			}
+
+			// Send structured data for Greek input
+			res.json({ definitions, inputLang: 'el' });
 		}
-
-		// Extract and clean the content
-		let content = '';
-		englishSection.each((_, elem) => {
-			content += $(elem).toString();
-		});
-
-		// Send the parsed content
-		res.json({ content });
 	} catch (error) {
 		console.error('Error fetching Wiktionary content:', error);
 		res.status(500).json({ error: 'Failed to fetch Wiktionary content' });

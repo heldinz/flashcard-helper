@@ -161,6 +161,42 @@ h2 {
 	font-size: 1.5rem;
 }
 
+.language-selector {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1rem;
+}
+
+.language-selector > label {
+	color: var(--secondary-text);
+	font-weight: 500;
+}
+
+.radio-group {
+	display: flex;
+	gap: 1.5rem;
+}
+
+.radio-label {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+
+	cursor: pointer;
+}
+
+.radio-label input[type='radio'] {
+	width: auto;
+
+	cursor: pointer;
+}
+
+.radio-label span {
+	color: var(--text-color);
+}
+
 .search-container {
 	display: flex;
 	gap: 1rem;
@@ -224,7 +260,9 @@ button:hover {
 	flex-wrap: wrap;
 }
 
-#service-links a {
+#service-links a,
+.service-link {
+	display: inline-block;
 	padding: 0.5rem 1rem;
 
 	transition: all 0.3s ease;
@@ -236,7 +274,8 @@ button:hover {
 	text-decoration: none;
 }
 
-#service-links a:hover {
+#service-links a:hover,
+.service-link:hover {
 	background-color: var(--button-bg);
 
 	color: white;
@@ -424,3 +463,35 @@ footer {
 	color: #e74c3c;
 	text-align: center;
 }
+
+.definition-item {
+	margin-bottom: 1rem;
+	padding: 1rem;
+
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+
+	background: var(--card-bg);
+}
+
+.definition-item:last-child {
+	margin-bottom: 0;
+}
+
+.definition-text {
+	color: var(--text-color);
+	line-height: 1.6;
+}
+
+.selectable-definition {
+	user-select: text;
+
+	cursor: text;
+}
+
+.selectable-definition::selection {
+	background-color: var(--button-bg);
+
+	color: white;
+}
+

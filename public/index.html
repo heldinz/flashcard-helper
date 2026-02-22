@@ -13,6 +13,20 @@
 			</header>
 
 			<main>
+				<div class="language-selector">
+					<label>Input language:</label>
+					<div class="radio-group">
+						<label class="radio-label">
+							<input type="radio" name="input-language" value="en" checked />
+							<span>English</span>
+						</label>
+						<label class="radio-label">
+							<input type="radio" name="input-language" value="el" />
+							<span>Greek</span>
+						</label>
+					</div>
+				</div>
+
 				<div class="search-container">
 					<input
 						type="text"
@@ -25,13 +39,19 @@
 
 				<div class="results-container">
 					<div class="embedded-results">
+						<a
+							id="forvo-results-link"
+							class="service-link"
+							href="#"
+							target="_blank"
+							rel="noreferrer"
+							style="display: none; margin-bottom: 1rem"
+							>Listen on Forvo</a
+						>
 						<h2>Wiktionary Results</h2>
-						<p class="hint">
-							Select any word to get a “Listen on Forvo” button
-						</p>
 						<div id="wiktionary-content" class="wiktionary-content">
 							<p class="loading-message">
-								Enter an English word to see translations...
+								Enter an English word to see translations
 							</p>
 						</div>
 					</div>
@@ -39,13 +59,11 @@
 					<div class="langeek-results">
 						<h2>Langeek Results</h2>
 						<div id="langeek-content" class="langeek-content">
-							<p class="loading-message">
-								Enter an English word to see translations...
-							</p>
+							<p class="loading-message">Enter an English word to see images</p>
 						</div>
 					</div>
 
-					<div class="service-links">
+					<div id="service-links-section" class="service-links" style="display: none">
 						<h2>Quick Links</h2>
 						<div id="service-links"></div>
 					</div>
@@ -67,7 +85,7 @@
 				id="forvo-link"
 				target="_blank"
 				rel="noreferrer"
-				>Listen on Forvo</a
+				>Forvo ↗</a
 			>
 			<span class="separator">|</span>
 			<a
@@ -76,7 +94,7 @@
 				id="images-link"
 				target="_blank"
 				rel="noreferrer"
-				>Find images</a
+				>Google Images ↗</a
 			>
 		</div>
 
