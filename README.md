@@ -1,64 +1,54 @@
 # Flashcard Helper
 
-> [!IMPORTANT]
-> Services are currently hardcoded to Greek (el).
-
-A basic web application to help with learning words by providing quick access to various vocabulary learning resources.
+A web application to help with learning words by providing quick access to various vocabulary learning resources.
 
 Designed for use with Anki and the Fluent Forever approach described in the blog post [Simple Word Flashcards](https://blog.fluent-forever.com/simple-word-flashcards/).
 
 ## Features
 
-Search for English words and get:
+Currently supports Greek as the target language. Supports two search modes:
 
-- **Embedded results** from Wiktionary (for translations) and Langeek Dictionary (for images)
-- **Quick access** to Forvo (for pronunciation) and Google Images via text selection and quick links
+- **English → Greek**: enter an English word to get Greek translations (via Wiktionary) and images (via Langeek)
+- **Greek → English**: enter a Greek word to get English definitions (via Wiktionary) and images (via Langeek)
+
+In both modes, selecting text from the results gives quick access to pronunciations on Forvo and image search.
 
 ## How to Use
 
-### Search
+### Setup
 
-1. Start the server by running `npm start` (or `npm run dev` for dev mode)
-1. Open [http://localhost:3000](http://localhost:3000) in your web browser
-1. Enter an English word in the Search field and submit
+1. Start the server: `npm start` (or `npm run dev` for dev mode with auto-reload)
+2. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-### Results
+### English → Greek mode
 
-#### Wiktionary
+Enter an English word and submit. Results load automatically:
 
-Translations are displayed in the **Wiktionary Results** section.
+- **Wiktionary Results** — Greek translations from the Greek Wiktionary
+  - Select any word from the results to get a popup with **Forvo ↗** (pronunciation, new tab) and **Google Images ↗** (new tab)
+- **Langeek Results** — images for the searched word
+  - If an image is for the wrong meaning, click the `↗` link to view other meanings on Langeek
 
-- Copy a translation and add it to your flashcard
+### Greek → English mode
 
-#### Langeek
+Enter a Greek word and submit:
 
-Images are displayed in the **Langeek Results** section
-
-- Copy an image and add it to your flashcard
-- If the image displayed is for a different meaning of your search term, click the `↗` link to view images for other meanings of your search term in a new tab
-
-### Forvo
-
-You must select a word in order to find pronunciation audio files.
-
-- Select a word from the **Wiktionary Results** section to get a “Listen on Forvo” button
-- Click the button to open the word in Forvo in a new tab
-- Download a pronunciation audio file from Forvo (account required)
-- Add the audio file to your flashcard
-
-### Google Images
-
-You must select a word in order to search for images.
-
-- Select a word from the **Wiktionary Results** section to get a “Find images” button
-- Click the button to open a Google Images search for that word in a new tab
-- Find an appropriate image for your flashcard
+- A **Listen on Forvo** button appears above the results, linking directly to the Greek word's pronunciation page
+- **Wiktionary Results** — English definitions from the English Wiktionary
+  - Select any English word from the definitions to get a **Find images** popup, which loads Langeek results inline
+  - Selecting a word also updates the Langeek entry in **Quick Links** to that word
+- **Langeek Results** — populated when you select a word from the definitions
 
 ### Quick Links
 
-If any of the embedded search results do not fit your needs, you can use the **Quick Links** section to open your search term in the respective service in a new tab. In the case of Forvo, it will take you to the Forvo home page, where you can search for a word in your target language.
+Appears after a search. Opens the searched word in each service in a new tab:
+
+- **Wiktionary** — the word's Wiktionary page
+- **Google Images** — image search for the word
+- **Langeek Dictionary** — the word on Langeek (in Greek → English mode, updated to the selected English word once you make a selection)
+- **Forvo** — the word's pronunciation page (Greek words link to the Greek pronunciation, English words to English)
 
 ## Future Improvements
 
-- Add configurable support for other languages
-- Add export functionality for creating flashcards
+- Configurable support for other target languages
+- Export functionality for creating flashcards
