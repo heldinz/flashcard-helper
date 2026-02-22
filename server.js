@@ -1,4 +1,5 @@
 import 'dotenv/config';
+
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,27 +37,24 @@ app.get('/api/wiktionary/:word', async (req, res) => {
 			const response = await axios.get(url, { headers });
 			const $ = cheerio.load(response.data);
 
-			// Find the English section - try multiple selectors
-			let englishSection = $('#Αγγλικά_\\(en\\)').parent().nextUntil('h2');
+			// Find the h2 whose text includes the Greek word for English
+			const englishH2 = $('h2')
+				.filter((_, elem) => $(elem).text().includes('Αγγλικά'))
+				.first();
 
-			// Try alternate ID format without parentheses
-			if (englishSection.length === 0) {
-				englishSection = $('#Αγγλικά').parent().nextUntil('h2');
+			if (englishH2.length === 0) {
+				console.error('Could not find English section for word:', word);
+				return res.status(404).json({ error: 'English section not found' });
 			}
 
-			// Try finding by heading text content
-			if (englishSection.length === 0) {
-				englishSection = $('h2:contains("Αγγλικά")').nextUntil('h2');
-			}
-
-			// Try section with data attribute
-			if (englishSection.length === 0) {
-				const section = $('section[data-mw-section-id]').filter((_, elem) => {
-					return $(elem).find('h2:contains("Αγγλικά")').length > 0;
-				});
-				if (section.length > 0) {
-					englishSection = section.children().not('h2');
-				}
+			// Prefer the wrapping <section> so we get exactly that language's content;
+			// fall back to nextUntil('h2') for pages without section wrappers.
+			let englishSection;
+			const parentSection = englishH2.closest('section[data-mw-section-id]');
+			if (parentSection.length > 0) {
+				englishSection = parentSection.children().not('h2');
+			} else {
+				englishSection = englishH2.nextUntil('h2');
 			}
 
 			if (englishSection.length === 0) {
