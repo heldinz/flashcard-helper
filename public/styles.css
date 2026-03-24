@@ -484,9 +484,8 @@ footer {
 }
 
 .selectable-definition {
-	user-select: text;
-
 	cursor: text;
+	user-select: text;
 }
 
 .selectable-definition::selection {
@@ -494,4 +493,3 @@ footer {
 
 	color: white;
 }
-

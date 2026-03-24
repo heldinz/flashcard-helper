@@ -8,7 +8,7 @@
 		"start": "node src/server.js",
 		"dev": "nodemon src/server.js",
 		"lint": "npm run lint:css && npm run lint:js",
-		"lint:css": "stylelint --fix 'styles.css'",
+		"lint:css": "stylelint --fix 'public/styles.css'",
 		"lint:js": "eslint --fix .",
 		"format:js": "prettier --write ."
 	},

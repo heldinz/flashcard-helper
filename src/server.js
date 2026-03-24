@@ -23,4 +23,6 @@ app.get('/api/wiktionary/:word', wiktionary);
 app.get('/api/langeek/:word', langeek);
 app.get('/', (req, res) => res.sendFile(join(root, 'index.html')));
 
-app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
+app.listen(port, () =>
+	console.log(`Server running at http://localhost:${port}`),
+);
