@@ -32,7 +32,7 @@ export default defineConfig([
 		languageOptions: { globals: globals.browser },
 	},
 	{
-		files: ['server.js'],
+		files: ['src/**/*.js'],
 		languageOptions: { globals: globals.node },
 	},
 	{
